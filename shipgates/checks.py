@@ -8,7 +8,6 @@ import struct
 import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.robotparser
 
 UA = "Mozilla/5.0 (compatible; shipgates/0.1; +https://github.com/tj-nova-labs/ship-gates)"
 
@@ -219,6 +218,18 @@ def groups_of(text):
     return g
 
 
+def first_match_allows(groups, agent, path):
+    """How a crawler that applies the FIRST matching rule reads the file (older parsers behave this
+    way, e.g. Python's urllib.robotparser in 3.9-3.13; RFC 9309 parsers use the longest match instead). A named group replaces the * group."""
+    group = next((v for k, v in groups.items() if k.lower() == agent.lower()), groups.get("*"))
+    if not group:
+        return True
+    for kind, rule in group["rules"]:
+        if rule and path.startswith(rule.rstrip("*").split("$")[0]):
+            return kind == "allow"
+    return True
+
+
 def robots(text, origin="https://example.com"):
     """Named crawler groups ignore the * group entirely, and some crawlers apply the FIRST matching
     rule: a leading `Allow: /` then silently cancels every Disallow below it."""
@@ -244,12 +255,10 @@ def robots(text, origin="https://example.com"):
         rules = v["rules"]
         if rules and rules[0] == ("allow", "/") and any(k == "disallow" for k, _ in rules[1:]):
             r.bad("group %s starts with `Allow: /`; first-match crawlers ignore every Disallow after it. Put Allow: / last." % ua)
-    p = urllib.robotparser.RobotFileParser()
-    p.parse(text.splitlines())
     leaks = ["%s -> %s" % (ua, path) for path in sorted(star)[:12] for ua in ("GPTBot", "ClaudeBot", "Googlebot", "CCBot")
-             if p.can_fetch(ua, origin + path)]
+             if first_match_allows(g, ua, path)]
     if leaks:
-        r.bad("verified with a first-match parser, these private paths are allowed: " + "; ".join(leaks[:6]))
+        r.bad("evaluated the way first-match crawlers read it, these private paths are allowed: " + "; ".join(leaks[:6]))
     elif star:
         r.ok("no private path from the * group is reachable for GPTBot, ClaudeBot, Googlebot, CCBot")
     return r

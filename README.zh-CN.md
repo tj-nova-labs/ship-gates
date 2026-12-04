@@ -8,7 +8,7 @@
 |---|---|
 | `favicon` | 缺 `favicon.ico` / `apple-touch-icon.png`、图标写成 `data:` 内联、触屏图标尺寸不够；线上 `/favicon.ico` **返回 200 却是一个 HTML 页面**（被 SPA 兜底路由吃了，书签和分享卡片拿不到图） |
 | `icon` | 占位图标：色块上放几个字母的 SVG（有 `<text>`、图元少于 5 个、没有层次），或字节数小到不可能是真图的触屏图标 |
-| `robots` | 两个会漏私有路径的坑：具名爬虫组（GPTBot、ClaudeBot…）**不继承** `*` 组的 Disallow；组里第一条写 `Allow: /` 会让按首条匹配的爬虫忽略下面全部 Disallow。用真正的首条匹配解析器验证，不靠肉眼看 |
+| `robots` | 两个会漏私有路径的坑：具名爬虫组（GPTBot、ClaudeBot…）**不继承** `*` 组的 Disallow；组里第一条写 `Allow: /` 会让按首条匹配的爬虫忽略下面全部 Disallow。按首条匹配爬虫的读法逐条推算，不靠肉眼看 |
 | `robots-template` | 生成 robots.txt：每个 AI 爬虫具名组都重复私有路径，Disallow 写在前面；`--policy no-training` 挡只做训练采集的爬虫，保留搜索和问答引擎 |
 | `links` | 每个页面里所有本地 `href`/`src` 都能对上磁盘上的文件（按静态托管的解析规则：`/about` → `about.html` 或 `about/index.html`） |
 | `leaks` | 要发布的目录里混进了脚本、`.env`、备份、source map、密钥或 `.git` |

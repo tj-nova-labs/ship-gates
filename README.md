@@ -8,7 +8,7 @@
 |---|---|
 | `favicon` | Missing `favicon.ico` / `apple-touch-icon.png`, icons declared as `data:` URIs, undersized touch icons, and on live sites a `/favicon.ico` that returns **200 with an HTML page** (an SPA fallback route ate it, so bookmarks and share cards get nothing). |
 | `icon` | Placeholder icons: an SVG that is a coloured square with letters on it (`<text>`, fewer than 5 shapes, no depth), or a touch icon too small in bytes to be a real picture. |
-| `robots` | The two robots.txt traps that leak private paths: a named group (`GPTBot`, `ClaudeBot`...) **does not inherit** the `*` group's Disallow rules, and a group that starts with `Allow: /` silently cancels every Disallow below it for first-match crawlers. Verified with a real first-match parser, not just by reading. |
+| `robots` | The two robots.txt traps that leak private paths: a named group (`GPTBot`, `ClaudeBot`...) **does not inherit** the `*` group's Disallow rules, and a group that starts with `Allow: /` silently cancels every Disallow below it for first-match crawlers. Evaluated rule by rule the way first-match crawlers read it, not just by eye. |
 | `robots-template` | Writes a robots.txt that repeats your private paths in every named AI-crawler group, Disallow first. `--policy no-training` blocks training-only crawlers while keeping search and answer engines. |
 | `links` | Every local `href`/`src` in every page resolves to a file, the way static hosts resolve them (`/about` → `about.html` or `about/index.html`). |
 | `leaks` | Scripts, `.env` files, backups, source maps, keys or a `.git` directory inside the folder you are about to publish. |
