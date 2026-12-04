@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ship-gates"
+version = "0.1.0"
+description = "Pre-ship checks for static websites: favicon set, placeholder icons, robots.txt pitfalls, broken local links, leaked files (calibrated live probe), dead buttons."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "TJ Nova Labs contributors"}]
+keywords = ["static-site", "deploy", "favicon", "robots.txt", "ai-crawlers", "security", "ci", "linter"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent", "Topic :: Internet :: WWW/HTTP :: Site Management"]
+
+[project.urls]
+Homepage = "https://github.com/tj-nova-labs/ship-gates"
+
+[project.scripts]
+shipgates = "shipgates.cli:main"
+
+[tool.setuptools]
+packages = ["shipgates"]

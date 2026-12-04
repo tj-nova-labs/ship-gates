@@ -1,0 +1,20 @@
+name: ship-gates
+description: Pre-ship checks for a static site directory (favicon, icons, robots.txt, links, leaked files, dead buttons)
+inputs:
+  dir:
+    description: Directory that will be published
+    required: true
+  url:
+    description: Optional live URL for the favicon and calibrated leak probe
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        pip install "${{ github.action_path }}"
+        if [ -n "${{ inputs.url }}" ]; then shipgates check "${{ inputs.dir }}" --url "${{ inputs.url }}"; else shipgates check "${{ inputs.dir }}"; fi
