@@ -1,8 +1,11 @@
+<p align="center"><img src="docs/hero.png" alt="ship-gates" width="100%"></p>
+
 # ship-gates · 网页上线前门禁
 
 **静态网站部署前跑一条命令，每一项检查都对应一次真实翻车。** 有问题退出码为 1，可以直接放进 CI。
 
-![对坏站跑 shipgates check](docs/demo.png)
+<p align="center"><img src="docs/demo.gif" alt="ship-gates demo" width="100%"></p>
+
 
 | 检查 | 抓什么 |
 |---|---|
