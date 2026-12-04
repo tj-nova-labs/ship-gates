@@ -1,5 +1,6 @@
 """Good-site / bad-site fixtures for every check, including a live leak probe against a local
 server that answers 200 to every path (the case where naive status-code probes report false "clean")."""
+import functools
 import http.server
 import os
 import shutil
@@ -105,8 +106,7 @@ class T(unittest.TestCase):
         self.assertIn("User-agent: CCBot\nDisallow: /", nt)
 
     def test_leaks_live_against_catch_all_server(self):
-        os.chdir(self.bad)
-        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), SPAHandler)
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(SPAHandler, directory=self.bad))
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         try:
             url = "http://127.0.0.1:%d" % srv.server_port
@@ -119,6 +119,7 @@ class T(unittest.TestCase):
             self.assertNotIn("/backup.sql", fails)   # absent files answer like the calibrated baseline
         finally:
             srv.shutdown()
+            srv.server_close()
 
     def test_cli_exit_codes(self):
         self.assertEqual(main(["check", self.good]), 0)
