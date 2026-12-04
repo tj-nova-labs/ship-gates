@@ -124,6 +124,8 @@ class T(unittest.TestCase):
     def test_cli_exit_codes(self):
         self.assertEqual(main(["check", self.good]), 0)
         self.assertEqual(main(["check", self.bad]), 1)
+        self.assertEqual(main(["check", self.good, "--strict-icon"]), 0)
+        self.assertEqual(main(["icon", self.bad]), 1)
 
 
 if __name__ == "__main__":

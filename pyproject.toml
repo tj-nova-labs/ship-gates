@@ -18,6 +18,7 @@ Homepage = "https://github.com/tj-nova-labs/ship-gates"
 
 [project.scripts]
 shipgates = "shipgates.cli:main"
+ship-gates = "shipgates.cli:main"
 
 [tool.setuptools]
 packages = ["shipgates"]

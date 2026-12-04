@@ -36,8 +36,8 @@ class Report:
         mark = {"ok": "PASS", "fail": "FAIL", "warn": "WARN", "info": "    "}
         lines = ["== " + self.title]
         lines += ["  %s  %s" % (mark[k], m) for k, m in self.items]
-        lines.append("  -> %s (%d failed, %d warnings)" % ("FAILED" if self.failed else "passed", self.failed,
-                                                         sum(1 for k, _ in self.items if k == "warn")))
+        nw = sum(1 for k, _ in self.items if k == "warn")
+        lines.append("  -> %s (%d failed, %d warning%s)" % ("FAILED" if self.failed else "passed", self.failed, nw, "" if nw == 1 else "s"))
         return "\n".join(lines)
 
 
@@ -176,7 +176,7 @@ def icon_quality(root):
         else:
             r.ok("favicon.svg has no <text> letters")
         n = len(re.findall(r"<(path|circle|ellipse|rect|polygon|polyline|g|use|image|linearGradient|radialGradient)\b", s))
-        (r.ok if n >= 5 else r.bad)("favicon.svg has %d drawing elements (fewer than 5 = placeholder level)" % n)
+        (r.ok if n >= 5 else r.bad)("favicon.svg has %d drawing element%s (fewer than 5 = placeholder level)" % (n, "" if n == 1 else "s"))
         if re.search(r"Gradient|filter|mask|clipPath", s):
             r.ok("favicon.svg has depth (gradient, mask or filter)")
         else:
@@ -366,7 +366,7 @@ def leaks_live(base, root=None, extra=()):
             if os.path.isfile(lp):
                 c, b = fetch(base + "/" + known)
                 if c == 200 and md5(b) == md5(open(lp, "rb").read()):
-                    r.ok("positive control: /%s online equals the local file (the probe can see files)" % known)
+                    r.ok("positive control: /%s matches the local copy" % known)
                     break
         else:
             r.warn("no local file matched its online copy; is this the tree that is deployed?")
@@ -385,7 +385,7 @@ def leaks_live(base, root=None, extra=()):
         c, body = fetch(base + "/" + path)
         lp = os.path.join(root, path) if root else ""
         if lp and os.path.isfile(lp) and md5(body) == md5(open(lp, "rb").read()):
-            r.bad("LEAK /%s (%d B, identical to the local file)" % (path, len(body)))
+            r.bad("LEAK /%s (%d B, same as local)" % (path, len(body)))
             leaked += 1
         elif baseline[key] and (c, len(body)) == baseline[key]:
             absent += 1
@@ -397,7 +397,7 @@ def leaks_live(base, root=None, extra=()):
         else:
             r.warn("cannot tell for /%s (HTTP %s, %d B; no stable baseline for this path shape)" % (path, c, len(body)))
             unknown += 1
-    r.info("probed %d paths: %d leaked, %d confirmed absent, %d undecidable" % (len(set(probes)), leaked, absent, unknown))
+    r.info("%d paths: %d leaked, %d absent, %d undecidable" % (len(set(probes)), leaked, absent, unknown))
     return r
 
 

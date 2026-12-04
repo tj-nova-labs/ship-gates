@@ -2,7 +2,7 @@
 
   shipgates check <dir> [--url URL]     run every local check (and the live ones if --url is given)
   shipgates favicon <dir|url>           favicon set: real image files and the <link> declarations
-  shipgates icon <dir>                  reject placeholder icons (letter on a coloured square)
+  shipgates icon <dir>                  strict placeholder-icon heuristics (also: check --strict-icon)
   shipgates robots <file|url>           named-group inheritance and first-match pitfalls
   shipgates robots-template [--private /admin,/api/] [--policy answer-engines|no-training] [--sitemap URL]
   shipgates links <dir>                 every local href/src resolves to a file
@@ -38,6 +38,7 @@ def main(argv=None):
     ap.add_argument("--private", default="/admin,/api/")
     ap.add_argument("--policy", default="answer-engines", choices=["answer-engines", "no-training"])
     ap.add_argument("--sitemap", default="")
+    ap.add_argument("--strict-icon", action="store_true", help="include the opinionated placeholder-icon heuristics in check")
     a = ap.parse_args(argv)
     reports = []
     t = a.target
@@ -47,7 +48,9 @@ def main(argv=None):
     if not t:
         ap.error("this command needs a target")
     if a.cmd == "check":
-        reports += [C.favicon_dir(t), C.icon_quality(t), C.links(t), C.leaks_local(t), C.dead_buttons(t)]
+        reports += [C.favicon_dir(t), C.links(t), C.leaks_local(t), C.dead_buttons(t)]
+        if a.strict_icon:
+            reports.append(C.icon_quality(t))
         rp = os.path.join(t, "robots.txt")
         if os.path.isfile(rp):
             reports.append(C.robots(open(rp, encoding="utf-8", errors="replace").read()))
