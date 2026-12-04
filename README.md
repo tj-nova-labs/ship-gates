@@ -16,7 +16,7 @@ ship-gates check ./public --url https://www.example.com    # plus the live site
 
 ```yaml
 # .github/workflows/deploy.yml
-- uses: tj-nova-labs/ship-gates@v0.1.0
+- uses: tj-nova-labs/ship-gates@v0.1.1
   with:
     dir: public
     url: https://www.example.com   # optional
