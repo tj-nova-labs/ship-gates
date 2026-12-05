@@ -31,6 +31,8 @@ def _robots_source(src):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="shipgates", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    from shipgates import __version__
+    ap.add_argument("--version", action="version", version="ship-gates " + __version__)
     ap.add_argument("cmd")
     ap.add_argument("target", nargs="?")
     ap.add_argument("--url")
