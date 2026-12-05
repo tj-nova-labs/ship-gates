@@ -2,14 +2,14 @@
 
 <p align="center"><b>Zero-dependency CLI and GitHub Action for static sites. Catches exposed <code>.env</code> and <code>.git</code> files (even behind SPA routes that answer 200 to everything), robots.txt rules that leak private paths to AI crawlers, dead local links and broken favicons.</b></p>
 
-<p align="center"><a href="https://github.com/tj-nova-labs/ship-gates/actions/workflows/ci.yml"><img src="https://github.com/tj-nova-labs/ship-gates/actions/workflows/ci.yml/badge.svg" alt="CI"></a></p>
+<p align="center"><a href="https://github.com/tj-nova-labs/ship-gates/actions/workflows/ci.yml"><img src="https://github.com/tj-nova-labs/ship-gates/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://pypi.org/project/ship-gates/"><img src="https://img.shields.io/pypi/v/ship-gates" alt="PyPI"></a></p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#what-it-checks">What it checks</a> · <a href="#generating-robotstxt">robots.txt</a> · <a href="#how-it-compares">Compare</a> · <a href="#faq">FAQ</a> · <a href="README.zh-CN.md">中文</a></p>
 
 ## Quick start
 
 ```bash
-pip install git+https://github.com/tj-nova-labs/ship-gates
+pip install ship-gates
 ship-gates check ./public                                  # the folder you are about to publish
 ship-gates check ./public --url https://www.example.com    # plus the live site
 ```
